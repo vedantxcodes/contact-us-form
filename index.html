@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium contact form designed to easily connect and engage with users.">
+    <title>Contact Us</title>
+    <!-- Load modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load hCaptcha API -->
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+</head>
+
+<body>
+    <!-- Immersive Background Animation -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="form-wrapper">
+            <header class="form-header">
+                <h1>Get in Touch</h1>
+                <p>We'd love to hear from you. Fill out the form below and we'll reply to you directly.</p>
+            </header>
+
+            <!-- 
+              IMPORTANT: Replace YOUR_EMAIL_HERE below with the email address you want to receive these messages.
+              FormSubmit handles the email delivery without needing a backend server!
+            -->
+            <form action="#" method="POST" class="contact-form" id="contactForm">
+
+                <!-- Anti-Spam / Form Settings -->
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="New Contact Form Submission!">
+                <input type="hidden" name="_next" id="nextUrl" value="">
+
+                <!-- Sender Name -->
+                <div class="input-group">
+                    <input type="text" id="name" name="name" required placeholder=" ">
+                    <label for="name">Full Name</label>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Sender Email -->
+                <div class="input-group">
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                    <label for="email">Email Address</label>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Subject -->
+                <div class="input-group">
+                    <input type="text" id="subject" name="subject" required placeholder=" ">
+                    <label for="subject">Subject</label>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Message Body -->
+                <div class="input-group textarea-group">
+                    <textarea id="message" name="message" required placeholder=" " rows="5"></textarea>
+                    <label for="message">Your Message</label>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- hCaptcha Widget -->
+                <!-- The sitekey provided here is a public generic testing key for hCaptcha. 
+                     For production, replace it with your actual hCaptcha sitekey. -->
+                <div class="recaptcha-wrapper"
+                    style="margin-top: 0.5rem; margin-bottom: 0.5rem; display: flex; justify-content: center;">
+                    <div class="h-captcha" data-sitekey="ecce6ff0-cbce-4884-9b38-7e305de8222a" data-theme="dark"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Send Message</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+            </form>
+
+            <!-- Success Animation Container (Hidden by default) -->
+            <div class="success-message" id="successMessage" style="display: none;">
+                <div class="check-container">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                    </svg>
+                </div>
+                <h2>Message Sent!</h2>
+                <p>We'll get back to you shortly.</p>
+                <div class="success-actions">
+                    <button type="button" class="action-btn outline" id="backBtn">Submit New Form</button>
+                    <button type="button" class="action-btn primary" id="previewBtn">View Preview</button>
+                </div>
+            </div>
+
+            <!-- Submission Preview Container (Hidden by default) -->
+            <div class="preview-container" id="previewContainer" style="display: none;">
+                <header class="preview-header">
+                    <h2>Submission Preview</h2>
+                    <p>Here is what you sent to us.</p>
+                </header>
+
+                <div class="preview-card">
+                    <div class="preview-item">
+                        <span class="preview-label">Name</span>
+                        <div class="preview-value" id="previewName"></div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Email</span>
+                        <div class="preview-value" id="previewEmail"></div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Subject</span>
+                        <div class="preview-value" id="previewSubject"></div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Message</span>
+                        <div class="preview-value preview-message" id="previewMessage"></div>
+                    </div>
+                </div>
+
+                <div class="success-actions" style="margin-top: 2rem;">
+                    <button type="button" class="action-btn outline" id="previewBackBtn">Start New Form</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
